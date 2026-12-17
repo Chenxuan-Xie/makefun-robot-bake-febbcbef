@@ -33,7 +33,7 @@ cols = [(231, 111, 81), (42, 157, 143), (244, 190, 80), (233, 150, 160)]
 for i in range(9):
     x = 330 + i*76; y = 58 + int(26*math.sin(i/8*math.pi))
     poly([(x, y), (x+58, y+6), (x+28, y+58)], fill=cols[i % 4])
-arc(320, -60, 760, 220, 15, 165, (150, 90, 55), 4)
+line([(330+i*38, 54+int(30*math.sin(i/20*math.pi))) for i in range(21)], (150, 90, 55), 4)
 # shelf right with jars
 rr(742, 300, 238, 18, 8, fill=(150, 90, 55))
 for x, c, h in [(762, (233, 150, 160), 78), (838, (120, 190, 170), 96), (914, (244, 190, 80), 66)]:
@@ -51,7 +51,7 @@ for i in range(6):
     line([(0, 838+i*34), (1024, 838+i*34)], (172, 102, 58), 3)
 rr(-10, 782, 1044, 34, 14, fill=(222, 152, 92), outline=(150, 90, 55), width=4*S)
 # flour spill on counter
-for cx, cy, rx, ry in [(512, 806, 300, 26), (300, 820, 130, 18), (740, 818, 150, 20)]:
+for cx, cy, rx, ry in [(512, 808, 240, 20), (310, 820, 110, 14), (720, 818, 120, 15)]:
     el(cx-rx, cy-ry, rx*2, ry*2, fill=(255, 252, 244, 235))
 # oven glow right behind
 rr(788, 560, 196, 222, 22, fill=(105, 72, 58), outline=(70, 45, 38), width=6*S)
@@ -72,9 +72,9 @@ el(258, 742, 150, 62, fill=(42, 157, 143), outline=(28, 110, 100), width=5*S)
 for x in (286, 330, 372):
     el(x, 706, 42, 54, fill=(255, 246, 226), outline=(205, 175, 140), width=3*S)
 # rolling pin right-front
-line([(700, 862), (930, 822)], (226, 178, 120), 34)
-line([(672, 868), (706, 860)], (160, 100, 60), 16)
-line([(924, 824), (958, 818)], (160, 100, 60), 16)
+line([(712, 896), (918, 868)], (226, 178, 120), 36)
+line([(684, 900), (716, 894)], (160, 100, 60), 17)
+line([(912, 870), (944, 864)], (160, 100, 60), 17)
 
 # ============ ROBOT ============
 # soft shadow
@@ -112,50 +112,55 @@ arc(478, 448, 82, 62, 15, 165, (255, 214, 120), 11)
 el(430, 456, 34, 20, fill=(255, 150, 140, 200))
 el(574, 456, 34, 20, fill=(255, 150, 140, 200))
 # antenna with star
-line([(518, 332), (548, 262)], (70, 110, 125), 9)
+
 def star(cx, cy, r, fill):
     pts = []
     for i in range(10):
         ang = -math.pi/2 + i*math.pi/5; rad = r if i % 2 == 0 else r*0.45
         pts.append((cx+rad*math.cos(ang), cy+rad*math.sin(ang)))
     poly(pts, fill=fill)
-star(556, 244, 30, (244, 190, 80))
-# chef hat, flopped sideways on head
-el(398, 268, 150, 96, fill=(255, 255, 252), outline=(190, 195, 205), width=5*S)
-el(478, 244, 140, 104, fill=(255, 255, 252), outline=(190, 195, 205), width=5*S)
-rr(420, 322, 196, 46, 20, fill=(255, 255, 252), outline=(190, 195, 205), width=5*S)
-arc(452, 282, 60, 60, 200, 330, (215, 220, 230), 6)
-arc(530, 268, 60, 60, 200, 330, (215, 220, 230), 6)
+
 
 # arms raised, straining to hold loaf overhead-front
-line([(412, 620), (300, 520), (318, 428)], (70, 110, 125), 34)
-line([(624, 620), (726, 540), (716, 452)], (70, 110, 125), 34)
+line([(412, 620), (296, 516), (322, 404)], (70, 110, 125), 38)
+line([(624, 620), (730, 536), (712, 428)], (70, 110, 125), 38)
 # oven mitts
-el(272, 382, 92, 92, fill=(231, 111, 81), outline=(170, 70, 50), width=6*S)
-el(672, 406, 92, 92, fill=(231, 111, 81), outline=(170, 70, 50), width=6*S)
-for cx, cy in [(318, 428), (718, 452)]:
+el(276, 356, 96, 96, fill=(231, 111, 81), outline=(170, 70, 50), width=6*S)
+el(666, 380, 96, 96, fill=(231, 111, 81), outline=(170, 70, 50), width=6*S)
+for cx, cy in [(324, 404), (714, 428)]:
     arc(cx-30, cy-34, 60, 60, 200, 340, (255, 220, 200), 6)
 
 # ============ THE LOPSIDED LOAF (hero, tilted, one side ballooned) ============
 loaf = Image.new("RGBA", (W*S, W*S), (0, 0, 0, 0))
 ld = ImageDraw.Draw(loaf)
 def lb(x, y, w, h): return [x*S, y*S, (x+w)*S, (y+h)*S]
-# main mass: huge left dome, sad flat right tail
-ld.ellipse(lb(238, 96, 430, 300), fill=(222, 150, 76), outline=(160, 95, 42), width=7*S)
-ld.ellipse(lb(520, 210, 300, 168), fill=(222, 150, 76), outline=(160, 95, 42), width=7*S)
-ld.rectangle(lb(430, 150, 220, 220), fill=(222, 150, 76))
+# main mass: one smooth blob -- ballooned left dome, drooping flat right side
+pts = []
+for i in range(72):
+    a = i / 72 * 2 * math.pi
+    ca, sa = math.cos(a), math.sin(a)
+    rx = 292 + 26 * max(0.0, -ca)          # wider on the left
+    ry = 132 + 58 * max(0.0, -ca) * max(0.0, -sa)  # tall dome top-left
+    x = 508 + rx * ca
+    y = 242 + ry * sa + 64 * max(0.0, ca) ** 2 - 14 * max(0.0, ca) * max(0.0, -sa)      # right side sags down
+    pts.append((x, y))
+for _ in range(2):  # Chaikin smoothing
+    pts = [p for pair in zip(pts, pts[1:] + pts[:1])
+           for p in ((pair[0][0]*.75+pair[1][0]*.25, pair[0][1]*.75+pair[1][1]*.25),
+                     (pair[0][0]*.25+pair[1][0]*.75, pair[0][1]*.25+pair[1][1]*.75))]
+ld.polygon([(x*S, y*S) for x, y in pts], fill=(222, 150, 76), outline=(160, 95, 42), width=7*S)
 # golden top highlight + crust shading
-ld.ellipse(lb(300, 118, 300, 150), fill=(242, 186, 104))
-ld.ellipse(lb(560, 232, 200, 92), fill=(238, 176, 96))
-ld.arc(lb(258, 116, 390, 260), 20, 150, fill=(190, 118, 52), width=10*S)
+ld.ellipse(lb(292, 122, 290, 138), fill=(242, 186, 104, 150))
+ld.ellipse(lb(548, 238, 196, 84), fill=(238, 176, 96, 130))
+ld.arc(lb(252, 128, 380, 248), 25, 145, fill=(190, 118, 52), width=10*S)
 # scoring slashes (floury white cuts) on the big dome
-for x, y, ln in [(330, 190, 120), (420, 160, 130), (505, 185, 105)]:
+for x, y, ln in [(322, 196, 118), (414, 164, 128), (498, 190, 100)]:
     ld.line([(x*S, y*S), ((x+ln)*S, (y-38)*S)], fill=(255, 244, 214), width=17*S)
     ld.line([(x*S, y*S), ((x+ln)*S, (y-38)*S)], fill=(255, 252, 240), width=8*S)
 # one sad slash on flat side + a drip of dough escaping
-ld.line([(640*S, 292*S), (730*S, 268*S)], fill=(255, 244, 214), width=13*S)
-ld.ellipse(lb(776, 318, 44, 76), fill=(240, 196, 128), outline=(160, 95, 42), width=5*S)
-ld.ellipse(lb(788, 382, 22, 30), fill=(240, 196, 128), outline=(160, 95, 42), width=4*S)
+ld.line([(632*S, 300*S), (722*S, 278*S)], fill=(255, 244, 214), width=13*S)
+ld.ellipse(lb(762, 322, 44, 74), fill=(240, 196, 128), outline=(160, 95, 42), width=5*S)
+ld.ellipse(lb(774, 384, 22, 30), fill=(240, 196, 128), outline=(160, 95, 42), width=4*S)
 # flour dusting on loaf
 for _ in range(90):
     x = random.gauss(450, 150); y = random.gauss(215, 70); r = random.uniform(3, 11)
@@ -163,7 +168,19 @@ for _ in range(90):
 loaf = loaf.rotate(9, resample=Image.BICUBIC, center=(512*S, 250*S))
 img.paste(loaf, (0, 0), loaf)
 d = ImageDraw.Draw(img, "RGBA")
+# chef hat squashed flat under the loaf's weight, puffs peeking out both sides
+el(352, 316, 132, 74, fill=(255, 255, 252), outline=(190, 195, 205), width=5*S)
+el(556, 322, 118, 66, fill=(255, 255, 252), outline=(190, 195, 205), width=5*S)
+rr(402, 344, 232, 42, 20, fill=(255, 255, 252), outline=(190, 195, 205), width=5*S)
+arc(386, 330, 56, 44, 190, 330, (215, 220, 230), 6)
+arc(588, 334, 52, 40, 190, 330, (215, 220, 230), 6)
+# antenna bent sideways by the loaf, star still shining
+line([(648, 360), (748, 338)], (70, 110, 125), 9)
+star(766, 332, 27, (244, 190, 80))
 
+arc(168, 150, 90, 150, 110, 250, (190, 120, 70, 200), 7)
+arc(196, 176, 70, 110, 110, 250, (190, 120, 70, 160), 6)
+arc(792, 196, 80, 130, -70, 70, (190, 120, 70, 200), 7)
 # steam curls + tiny hearts of pride
 for cx, cy in [(350, 70), (560, 52), (740, 120)]:
     pts = [(cx+22*math.sin(t/22), cy+t) for t in range(0, 66, 6)]
